@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini AI Chatbot</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-icon">
+        <i class="fa-solid fa-robot"></i>
+      </div>
+      <div>
+        <h1>Masak Yuk - AI</h1>
+        <p class="subtitle">Tanya Resep Makanan dan Minuman Lewat Teks, Gambar, Dokumen, dan Suara.</p>
+      </div>
+    </div>
+
+    <div id="chat-box" class="chat-box">
+      <div class="message bot welcome-message">
+        <strong>Halo!</strong> Saya adalah Assistant AI Spesialis Resep Masakan dan Minuman. Anda dapat mengobrol biasa
+        atau mengunggah berkas:
+        <ul style="margin: 6px 0 0 16px;">
+          <li>🖼️ <strong>Gambar</strong> (PNG, JPG)</li>
+          <li>📄 <strong>Dokumen</strong> (PDF, TXT, CSV, DOC)</li>
+          <li>🎙️ <strong>Audio atau Suara Rekaman</strong> (MP3, WAV, M4A, OGG)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Preview for selected document/image/audio file -->
+    <div id="file-preview-container" class="file-preview-container" style="display: none;">
+      <div class="file-preview-content">
+        <i class="fa-solid fa-file-lines file-icon" id="file-preview-icon"></i>
+        <div class="file-preview-info">
+          <div class="file-name-row">
+            <span id="file-preview-name" class="file-name">filename</span>
+            <span id="file-preview-badge" class="file-type-badge">Doc</span>
+          </div>
+          <span id="file-preview-size" class="file-size">0 KB</span>
+        </div>
+      </div>
+      <button type="button" id="remove-file-btn" class="remove-file-btn" title="Hapus file">&times;</button>
+    </div>
+
+    <form id="chat-form">
+      <label for="file-upload" class="upload-btn" title="Upload Image, Document, or Audio" id="upload-label">
+        <i class="fa-solid fa-paperclip"></i>
+        <span class="upload-text">Upload</span>
+      </label>
+      <input type="file" id="file-upload" name="file"
+        accept="image/*,audio/*,.pdf,.txt,.md,.csv,.json,.doc,.docx,.xls,.xlsx,.ppt,.pptx" />
+      <input type="text" id="user-input" placeholder="Type your message or ask about the uploaded file..."
+        autocomplete="off" />
+      <button type="button" id="record-btn" class="record-btn" title="Rekam Suara">
+        <i class="fa-solid fa-microphone"></i>
+      </button>
+      <button type="submit" id="send-btn" title="Send Message">
+        <span>Send</span>
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </form>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
